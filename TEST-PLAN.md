@@ -1,6 +1,9 @@
-# v0.0.4 test planı
-- APK derlemesi ve telefona kurulum.
-- YouTube yüklüyken resmi uygulama açılır.
-- YouTube yoksa açıklama gösterilir.
-- Araç Android ortamında başlatma düğmesi devre dışıdır.
-- Android Auto projeksiyonu ve W214 desteği yoktur; onaylı entegrasyon beklenir.
+# v0.0.5 doğrulama planı
+
+- CI: bağlantı durumları ve telefon başlatma politikası birim testleri; debug APK derlemesi.
+- Telefon: bağlantı yokken resmi YouTube açılır; yüklü değilse açıklama gösterilir.
+- Araç park halindeyken kablosuz Android Auto bağlanır; PFN telefonda projeksiyon durumunu gösterir.
+- Bağlantı kesilir; durum güncellenir. Arka plan/ön plan geçişleri ve yeniden bağlantı denenir.
+- Automotive ortamında ve bilinmeyen bağlantı durumunda başlatma devre dışıdır.
+- Android Auto menüsünde PFN simgesi ve araç ekranında video bu sürümün kapsamında değildir.
+- Gerçek W214 ve Android Auto bağlantı testi henüz yapılmadı.

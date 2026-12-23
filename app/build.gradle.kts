@@ -9,8 +9,8 @@ android {
         applicationId = "com.pfn.automedia"
         minSdk = 28
         targetSdk = 35
-        versionCode = 4
-        versionName = "0.0.4"
+        versionCode = 5
+        versionName = "0.0.5"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -19,4 +19,7 @@ android {
     kotlinOptions { jvmTarget = "17" }
 }
 
-dependencies { testImplementation("junit:junit:4.13.2") }
+dependencies {
+    implementation("androidx.car.app:app:1.7.0")
+    testImplementation("junit:junit:4.13.2")
+}

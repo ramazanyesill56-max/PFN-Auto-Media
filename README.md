@@ -1,10 +1,18 @@
-# PFN Auto Media v0.0.4
+# PFN Auto Media v0.0.5 — Android Auto bağlantı testi
 
-Telefon için resmi YouTube uygulaması başlatıcısı. API anahtarı, özel arama ve gömülü oynatıcı kaldırıldı. YouTube yüklü ve etkin olmalıdır. Araç Android ortamında dış uygulama başlatma devre dışıdır; üreticinin onaylı uygulaması kullanılmalıdır.
+Telefon için resmi YouTube başlatıcısı ve Android Auto bağlantı teşhisi. API anahtarı, özel arama ve gömülü oynatıcı yoktur.
 
-Android Auto video projeksiyonu uygulanmadı: genel üçüncü taraf video kategorisi resmi geliştirici belgelerinde Android Automotive OS için desteklenmektedir. Bu başlatıcı video uygulaması değildir ve sahte kategori bildirmez. W214 yolcu ekranı uyumluluğu doğrulanmadı.
+AndroidX Car App Library 1.7.0 CarConnection API'si ile bağlı değil / projeksiyon / yerel Automotive / bilinmiyor durumları gösterilir. Bu API kablolu ve kablosuz projeksiyonu birbirinden ayırmaz, ekran konumunu veya araç hareket durumunu bildirmez. Araç bağlantısı sırasında ve durum bilinmiyorken PFN'nin YouTube başlatma düğmesi devre dışıdır. Bu, resmi YouTube uygulamasının kendi davranışını değiştirmez.
 
-https://developer.android.com/training/cars/parked
-https://developer.android.com/training/cars/parked/auto
+Bu sürüm Android Auto başlatıcısına uygulama eklemez, video projeksiyonu yapmaz. Video için Android 17+ uyumlu araçlara yönelik duyuru bulunmakla birlikte genel geliştirici desteği doğrulanmadı. Oyun/medya kategorisi taklidi veya sürüş kilidi aşma yoktur. Mercedes W214 yolcu ekranı yetkisi ve uyumluluğu doğrulanmadı.
 
-APK: GitHub Actions > başarılı derleme > Artifacts > PFN-Auto-Media-v0.0.4-W214-debug.
+## Test
+Android Auto bağlantısı kesikken PFN'yi aç; bağlantı durumunu kontrol et. Araç park halindeyken kablosuz Android Auto'yu bağla ve telefonda PFN'yi aç; projeksiyon durumunu ve düğmenin devre dışı kaldığını doğrula. Bağlantıyı kes ve tekrar kontrol et. Sonuçlar gerçek cihazda doğrulanmalıdır.
+
+## Resmi belgeler
+- https://developer.android.com/training/cars/apps/library/connection-api
+- https://developer.android.com/training/cars/parked/auto
+- https://developer.android.com/training/cars/parked
+- https://android-developers.googleblog.com/2026/05/android-for-cars-unifying-platforms-premium-experiences.html
+
+APK: GitHub Actions > başarılı derleme > Artifacts > PFN-Auto-Media-v0.0.5-W214-debug.
