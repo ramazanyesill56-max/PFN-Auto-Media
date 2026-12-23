@@ -1,9 +1,7 @@
-# v0.0.6 test planı
+# FermataX Mobile test plan
 
-- CI: her iki flavor için birim testleri ve APK derlemesi.
-- Standard: Shizuku yokken açılış, Android Auto sürüm/bağlantı bilgisi ve telefon YouTube başlatma.
-- Diagnostics: Shizuku yüklü değil, yüklü ama çalışmıyor, ADB ile çalışıyor, varsa root ile çalışıyor. Teşhisi yenile; sonuçları karşılaştır. İzin istememeli, sistem ayarı değiştirmemeli.
-- Root belirtisi yoksa kesin rootsuz iddiası yapılmamalı.
-- Jumper park halindeyken Android Auto bağla, durum güncellemesini kontrol et; bağlantı kesilince tekrar kontrol et.
-- Her iki sürümde bağlantı varken veya belirsizken PFN YouTube başlatma kapalı.
-- Araç ekranı video/menü entegrasyonu kapsam dışı; gerçek cihaz testi bekleniyor.
+1. CI: pinned source, SDK/toolchain, Mobile universal debug APK, debug signature and manifest checks.
+2. Verify Auto projection, local ADB and Xposed classes are absent.
+3. Review corresponding source and dependency license obligations before distributing an APK.
+4. Test on phone: local audio/video, authorized IPTV, navigation and settings. No vehicle screen playback is part of this build.
+5. Only supported Android Auto media interfaces and permitted parked features will be considered separately.

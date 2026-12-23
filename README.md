@@ -1,18 +1,13 @@
-# PFN Auto Media v0.0.6 — Citroën Jumper 2026
+# PFN Auto Media — FermataX Mobile development
 
-Telefon için Android Auto bağlantı teşhisi ve resmi YouTube başlatıcısı. İki bağımsız derleme:
+Eski PFN v0.0.6 uygulama kaynakları main dalından kaldırıldı. Git geçmişi korunur; ayrı yedek dal oluşturulmadı.
 
-- Standard: com.pfn.automedia, Shizuku/Root teşhis bağımlılığı yok.
-- Diagnostics: com.pfn.automedia.diagnostics, Shizuku API/provider 13.1.5 ve salt okunur Root göstergeleri. Standard ile yan yana kurulabilir.
+Temel: FermataX 2.2.1 (GPL-3.0), upstream https://github.com/chuoinho/FermataX/tree/b9e6a091ef87a4cc100d38cf37438eb2f6b3dd5b. Bu commit, kullanıcının FermataX-main.zip arşivinin ZIP yorumunda belirtilen commit ile aynıdır.
 
-Diagnostics sürümü Shizuku/Sui binder bağlantısını, erişilebiliyorsa servis UID'sini (0 root, 2000 ADB), mevcut izin durumunu ve su dosyası belirtilerini gösterir. İzin talep etmez, su çalıştırmaz, sistem ayarlarını değiştirmez. Root göstergeleri kesin yetki testi değildir. Yenile düğmesi ve uygulamaya dönüşte durum tekrar okunur.
+Bu depo şu anda upstream kaynaklarını kopyalamaz; CI sabit commit'i ayrı çalışma dizinine indirir. Yerel değişiklikler scripts/ altında tutulur. İlk hedef yalnızca telefon Mobile debug derlemesidir. Auto projeksiyon, Xposed, kablosuz ADB ve sürüş kısıtlaması aşma bileşenleri derlenmez. Telefon testinde Android Auto ilanı manifestten kaldırılır. Bu APK araç ekranı uygulaması değildir.
 
-CarConnection API projeksiyon durumunu gösterir; kablolu/kablosuz, park/hareket veya ekran yetkisi bilgisi vermez. Araç bağlı veya bağlantı belirsizken YouTube başlatma düğmesi kapalıdır. Bu sürüm Android Auto menüsüne uygulama eklemez ve araç ekranına video aktarmaz. Jumper gerçek araç testi yapılmadı.
+## Build
+GitHub Actions > FermataX Mobile test build. JDK 17, SDK 36, NDK 29.0.14206865, upstream Gradle wrapper 9.5.1. Release imzası yok. Debug APK kimliği me.app.fermataX.debug.
 
-## Derleme
-GitHub Actions iki debug APK ve test raporları üretir. Standard sürümün uygulama kimliği önceki sürümle aynı; Diagnostics ayrı kimlik kullanır. Debug imzası değişirse önceki kurulumun üzerine yükleme başarısız olabilir.
-
-## Kaynaklar
-- https://github.com/RikkaApps/Shizuku-API
-- https://developer.android.com/training/cars/apps/library/connection-api
-- https://developer.android.com/training/cars/parked/auto
+## Lisans
+Upstream GPL-3.0 ve üçüncü taraf bildirimleri korunur. Auto'ya özgü ikili kütüphaneler ve SPAKE2 bağımlılığı Mobile derlemesinde kullanılmaz. APK yayınlama öncesi tam karşılık gelen kaynak ve tüm üçüncü taraf dağıtım koşulları ayrıca doğrulanmalıdır. CI bu aşamada derleme ve doğrulama yapar; genel APK release yayımlamaz.
