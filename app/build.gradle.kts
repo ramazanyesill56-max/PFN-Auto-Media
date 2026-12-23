@@ -9,8 +9,19 @@ android {
         applicationId = "com.pfn.automedia"
         minSdk = 28
         targetSdk = 35
-        versionCode = 5
-        versionName = "0.0.5"
+        versionCode = 6
+        versionName = "0.0.6"
+    }
+    flavorDimensions += "capability"
+    productFlavors {
+        create("standard") {
+            dimension = "capability"
+        }
+        create("diagnostics") {
+            dimension = "capability"
+            applicationIdSuffix = ".diagnostics"
+            versionNameSuffix = "-diagnostics"
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -21,5 +32,7 @@ android {
 
 dependencies {
     implementation("androidx.car.app:app:1.7.0")
+    add("diagnosticsImplementation", "dev.rikka.shizuku:api:13.1.5")
+    add("diagnosticsImplementation", "dev.rikka.shizuku:provider:13.1.5")
     testImplementation("junit:junit:4.13.2")
 }

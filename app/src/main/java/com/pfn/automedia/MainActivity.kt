@@ -21,6 +21,7 @@ class MainActivity : Activity() {
     private lateinit var status: TextView
     private lateinit var details: TextView
     private lateinit var launchButton: Button
+    private lateinit var diagnostics: TextView
     private val automotive by lazy { packageManager.hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE) }
     private val observer = Observer<Int> { type ->
         state = ConnectionState.from(type)
@@ -40,8 +41,8 @@ class MainActivity : Activity() {
             setBackgroundColor(Color.rgb(16,20,29))
             addView(page)
         }
-        page.addView(label("PFN AUTO MEDIA • v0.0.5", 24f))
-        page.addView(label("W214 • Android Auto bağlantı testi", 18f))
+        page.addView(label("PFN AUTO MEDIA • v0.0.6", 24f))
+        page.addView(label("Citroën Jumper 2026 • Android Auto bağlantı testi", 18f))
         status = label("", 20f)
         page.addView(status)
         details = label("", 16f)
@@ -55,7 +56,16 @@ class MainActivity : Activity() {
         }
         page.addView(launchButton, LinearLayout.LayoutParams(-1,-2))
         page.addView(label("Android API: ${Build.VERSION.SDK_INT}\nAraç işletim sistemi: ${if (automotive) "Automotive" else "Telefon / tablet"}\nBu sürüm araç ekranına video göndermez.", 14f))
+        page.addView(label("Sistem teşhisi", 20f))
+        diagnostics = label("", 15f)
+        page.addView(diagnostics)
+        page.addView(Button(this).apply {
+            text = "Teşhisi yenile"
+            isAllCaps = false
+            setOnClickListener { refreshDiagnostics() }
+        }, LinearLayout.LayoutParams(-1, -2))
         setContentView(scroll)
+        refreshDiagnostics()
         connection = try { CarConnection(this).type } catch (_: RuntimeException) { null }
         renderConnection()
     }
@@ -69,6 +79,19 @@ class MainActivity : Activity() {
             state = ConnectionState.UNKNOWN
             renderConnection()
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        refreshDiagnostics()
+    }
+
+    private fun refreshDiagnostics() {
+        val autoVersion = try {
+            packageManager.getPackageInfo("com.google.android.projection.gearhead", 0).versionName ?: "Bilinmiyor"
+        } catch (_: PackageManager.NameNotFoundException) { "Bulunamadı" }
+          catch (_: SecurityException) { "Okunamadı" }
+        diagnostics.text = "Android Auto sürümü: $autoVersion\n" + PrivilegeDiagnostics.report(this)
     }
 
     override fun onStop() {

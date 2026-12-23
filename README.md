@@ -1,18 +1,18 @@
-# PFN Auto Media v0.0.5 — Android Auto bağlantı testi
+# PFN Auto Media v0.0.6 — Citroën Jumper 2026
 
-Telefon için resmi YouTube başlatıcısı ve Android Auto bağlantı teşhisi. API anahtarı, özel arama ve gömülü oynatıcı yoktur.
+Telefon için Android Auto bağlantı teşhisi ve resmi YouTube başlatıcısı. İki bağımsız derleme:
 
-AndroidX Car App Library 1.7.0 CarConnection API'si ile bağlı değil / projeksiyon / yerel Automotive / bilinmiyor durumları gösterilir. Bu API kablolu ve kablosuz projeksiyonu birbirinden ayırmaz, ekran konumunu veya araç hareket durumunu bildirmez. Araç bağlantısı sırasında ve durum bilinmiyorken PFN'nin YouTube başlatma düğmesi devre dışıdır. Bu, resmi YouTube uygulamasının kendi davranışını değiştirmez.
+- Standard: com.pfn.automedia, Shizuku/Root teşhis bağımlılığı yok.
+- Diagnostics: com.pfn.automedia.diagnostics, Shizuku API/provider 13.1.5 ve salt okunur Root göstergeleri. Standard ile yan yana kurulabilir.
 
-Bu sürüm Android Auto başlatıcısına uygulama eklemez, video projeksiyonu yapmaz. Video için Android 17+ uyumlu araçlara yönelik duyuru bulunmakla birlikte genel geliştirici desteği doğrulanmadı. Oyun/medya kategorisi taklidi veya sürüş kilidi aşma yoktur. Mercedes W214 yolcu ekranı yetkisi ve uyumluluğu doğrulanmadı.
+Diagnostics sürümü Shizuku/Sui binder bağlantısını, erişilebiliyorsa servis UID'sini (0 root, 2000 ADB), mevcut izin durumunu ve su dosyası belirtilerini gösterir. İzin talep etmez, su çalıştırmaz, sistem ayarlarını değiştirmez. Root göstergeleri kesin yetki testi değildir. Yenile düğmesi ve uygulamaya dönüşte durum tekrar okunur.
 
-## Test
-Android Auto bağlantısı kesikken PFN'yi aç; bağlantı durumunu kontrol et. Araç park halindeyken kablosuz Android Auto'yu bağla ve telefonda PFN'yi aç; projeksiyon durumunu ve düğmenin devre dışı kaldığını doğrula. Bağlantıyı kes ve tekrar kontrol et. Sonuçlar gerçek cihazda doğrulanmalıdır.
+CarConnection API projeksiyon durumunu gösterir; kablolu/kablosuz, park/hareket veya ekran yetkisi bilgisi vermez. Araç bağlı veya bağlantı belirsizken YouTube başlatma düğmesi kapalıdır. Bu sürüm Android Auto menüsüne uygulama eklemez ve araç ekranına video aktarmaz. Jumper gerçek araç testi yapılmadı.
 
-## Resmi belgeler
+## Derleme
+GitHub Actions iki debug APK ve test raporları üretir. Standard sürümün uygulama kimliği önceki sürümle aynı; Diagnostics ayrı kimlik kullanır. Debug imzası değişirse önceki kurulumun üzerine yükleme başarısız olabilir.
+
+## Kaynaklar
+- https://github.com/RikkaApps/Shizuku-API
 - https://developer.android.com/training/cars/apps/library/connection-api
 - https://developer.android.com/training/cars/parked/auto
-- https://developer.android.com/training/cars/parked
-- https://android-developers.googleblog.com/2026/05/android-for-cars-unifying-platforms-premium-experiences.html
-
-APK: GitHub Actions > başarılı derleme > Artifacts > PFN-Auto-Media-v0.0.5-W214-debug.

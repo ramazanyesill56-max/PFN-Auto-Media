@@ -1,9 +1,9 @@
-# v0.0.5 doğrulama planı
+# v0.0.6 test planı
 
-- CI: bağlantı durumları ve telefon başlatma politikası birim testleri; debug APK derlemesi.
-- Telefon: bağlantı yokken resmi YouTube açılır; yüklü değilse açıklama gösterilir.
-- Araç park halindeyken kablosuz Android Auto bağlanır; PFN telefonda projeksiyon durumunu gösterir.
-- Bağlantı kesilir; durum güncellenir. Arka plan/ön plan geçişleri ve yeniden bağlantı denenir.
-- Automotive ortamında ve bilinmeyen bağlantı durumunda başlatma devre dışıdır.
-- Android Auto menüsünde PFN simgesi ve araç ekranında video bu sürümün kapsamında değildir.
-- Gerçek W214 ve Android Auto bağlantı testi henüz yapılmadı.
+- CI: her iki flavor için birim testleri ve APK derlemesi.
+- Standard: Shizuku yokken açılış, Android Auto sürüm/bağlantı bilgisi ve telefon YouTube başlatma.
+- Diagnostics: Shizuku yüklü değil, yüklü ama çalışmıyor, ADB ile çalışıyor, varsa root ile çalışıyor. Teşhisi yenile; sonuçları karşılaştır. İzin istememeli, sistem ayarı değiştirmemeli.
+- Root belirtisi yoksa kesin rootsuz iddiası yapılmamalı.
+- Jumper park halindeyken Android Auto bağla, durum güncellemesini kontrol et; bağlantı kesilince tekrar kontrol et.
+- Her iki sürümde bağlantı varken veya belirsizken PFN YouTube başlatma kapalı.
+- Araç ekranı video/menü entegrasyonu kapsam dışı; gerçek cihaz testi bekleniyor.
